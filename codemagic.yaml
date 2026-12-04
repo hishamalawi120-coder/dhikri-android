@@ -1,0 +1,43 @@
+workflows:
+  dhikri-android:
+    name: Dhikri Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    working_directory: flutter_app
+
+    environment:
+      flutter: stable
+
+    scripts:
+      - name: Check Flutter project
+        script: |
+          set -e
+          pwd
+          flutter --version
+          test -f pubspec.yaml
+
+      - name: Generate missing Android build files
+        script: |
+          set -e
+          if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            flutter create . --platforms=android
+          fi
+          test -f android/gradle/wrapper/gradle-wrapper.jar
+
+      - name: Get Flutter dependencies
+        script: |
+          set -e
+          flutter pub get
+
+      - name: Analyze Flutter project
+        script: |
+          set -e
+          flutter analyze --no-pub
+
+      - name: Build Android APK
+        script: |
+          set -e
+          flutter build apk --debug
+
+    artifacts:
+      - flutter_app/build/app/outputs/flutter-apk/*.apk
