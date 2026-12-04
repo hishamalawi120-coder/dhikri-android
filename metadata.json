@@ -1,0 +1,6 @@
+{
+  "name": "ذِكري – Dhikri",
+  "description": "تطبيق إسلامي عصري للأذكار اليومية والتنبيهات التلقائية والمسبحة الإلكترونية ويعمل دون إنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
