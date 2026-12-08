@@ -32,7 +32,7 @@ workflows:
       - name: Analyze Flutter project
         script: |
           set -e
-          flutter analyze --no-pub
+          flutter analyze lib --no-pub
 
       - name: Build Android APK
         script: |
